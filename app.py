@@ -18,7 +18,7 @@ class BCSFEApp(ctk.CTk):
     def __init__(self):
         super().__init__()
 
-        self.title("BCSFE-GUI — 貓咪大戰爭存檔修改器 (Core v3.6.0)")
+        self.title("BCSFE-GUI v1.0.0-beta  |  貓咪大戰爭存檔編輯器GUI")
         self.geometry("760x600")
         self.manager = SaveManager()
 

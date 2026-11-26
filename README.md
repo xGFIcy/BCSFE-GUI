@@ -1,4 +1,7 @@
-# BCSFE-GUI
+# BCSFE-GUI (Beta)
+
+> **Note / 注意**：This project is currently in **Beta (`v1.0.0-beta`)**. Please always keep a backup of your original `SAVE_DATA` before editing or uploading.  
+> 本專案目前處於 **Beta 測試階段（`v1.0.0-beta`）**，修改或上傳存檔前請務必保留原始 `SAVE_DATA` 備份。
 
 A cross-platform desktop graphical user interface (GUI) for [fieryhenry/BCSFE-Python](https://github.com/fieryhenry/BCSFE-Python) (*The Battle Cats* Save File Editor), built with **CustomTkinter**.
 
