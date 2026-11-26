@@ -35,12 +35,12 @@
 
 ### 方式二：從原始碼執行
 ```bash
-git clone [https://github.com/xGFIcy/BCSFE-GUI.git](https://github.com/xGFIcy/BCSFE-GUI.git)
-cd BCSFE-GUI
+git clone https://github.com/xGFIcy/BCSFE-GUI.git
 python -m venv venv
-source venv/bin/activate  # Windows 請執行：venv\Scripts\activate
+source venv/bin/activate  # On Windows: venv\Scripts\activate
 pip install -r requirements.txt
 python app.py
+```
 
 ## 致謝與免責聲明
 

@@ -37,12 +37,12 @@ Go to the [Releases](../../releases) page and download the build for your operat
 
 ### Option 2: Run from Source
 ```bash
-git clone [https://github.com/xGFIcy/BCSFE-GUI.git](https://github.com/xGFIcy/BCSFE-GUI.git)
-cd BCSFE-GUI
+git clone https://github.com/xGFIcy/BCSFE-GUI.git
 python -m venv venv
 source venv/bin/activate  # On Windows: venv\Scripts\activate
 pip install -r requirements.txt
 python app.py
+```
 
 ## Credits & Disclaimer
 
