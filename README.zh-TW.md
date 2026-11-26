@@ -1,5 +1,7 @@
 # BCSFE-GUI (Beta)
-
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+[![Version](https://img.shields.io/badge/version-v1.0.0--beta-orange.svg)](../../releases)
+[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-lightgrey.svg)](../../releases)
 > **注意**：本專案目前處於 **Beta 測試階段（`v1.0.0-beta`）**，修改或上傳存檔前請務必保留原始 `SAVE_DATA` 備份。
 
 專為《貓咪大戰爭》存檔編輯器 [fieryhenry/BCSFE-Python](https://github.com/fieryhenry/BCSFE-Python) 打造的跨平台桌面圖形化介面工具（支援 Windows 與 macOS），基於 **CustomTkinter** 開發。

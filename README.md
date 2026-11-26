@@ -1,5 +1,7 @@
 **English** | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md)
-
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+[![Version](https://img.shields.io/badge/version-v1.0.0--beta-orange.svg)](../../releases)
+[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-lightgrey.svg)](../../releases)
 # BCSFE-GUI (Beta)
 
 > **Note**: This project is currently in **Beta (`v1.0.0-beta`)**. Always keep a backup of your original `SAVE_DATA` before editing or uploading.

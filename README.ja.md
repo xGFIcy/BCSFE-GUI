@@ -1,5 +1,7 @@
 # BCSFE-GUI (Beta)
-
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+[![Version](https://img.shields.io/badge/version-v1.0.0--beta-orange.svg)](../../releases)
+[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-lightgrey.svg)](../../releases)
 > **注意**：本プロジェクトは現在 **Beta版（`v1.0.0-beta`）** です。セーブデータの編集やアップロードを行う前に、必ず元の `SAVE_DATA` のバックアップを保存してください。
 
 『にゃんこ大戦争』のセーブデータエディタ [fieryhenry/BCSFE-Python](https://github.com/fieryhenry/BCSFE-Python) をベースに、**CustomTkinter** で構築したクロスプラットフォーム対応（Windows / macOS）のデスクトップ GUI ツールです。
