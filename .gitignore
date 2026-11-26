@@ -1,0 +1,19 @@
+# Python 虛擬環境與快取
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# PyInstaller 打包產物
+build/
+dist/
+*.spec
+
+# macOS 系統隱藏檔
+.DS_Store
+
+# 個人測試存檔與備份
+SAVE_DATA*
+*.bak
