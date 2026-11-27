@@ -12,6 +12,8 @@ A cross-platform desktop graphical user interface (GUI) for [fieryhenry/BCSFE-Py
 
 ## Features
 
+* **Bilingual Interface**
+  * Switch between **Traditional Chinese (繁體中文)** and **English** anytime via the top-right dropdown menu, with your preference saved automatically.
 * **Save & Transfer**
   * Load and save local `SAVE_DATA` files with automatic backup creation.
   * Download saves directly from official servers using Transfer & Confirmation codes (`tw` / `jp` / `en` / `kr`).
@@ -21,7 +23,7 @@ A cross-platform desktop graphical user interface (GUI) for [fieryhenry/BCSFE-Py
   * Edit Cat Food, XP, NP, Normal/Rare/Platinum/Legend Tickets, Leadership, and Battle Items.
   * Edit Catfruit, Catseyes, Catamins, and Ototo Base Materials.
 * **Cats & Talents**
-  * Batch unlock all cats, set levels (`Base + Plus`), and evolve to True/Ultra forms.
+  * Batch unlock all cats and set levels (`Base + Plus`).
   * Search cats by localized name or ID and edit individual cat levels, forms, and Talents.
 * **Stages, Facilities & Talent Orbs**
   * Clear Main Chapters, Stories of Legend, and unlock all Superior Treasures.

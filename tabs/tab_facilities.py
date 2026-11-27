@@ -1,16 +1,29 @@
 import customtkinter as ctk
 from tkinter import messagebox
+from i18n import t, get_lang
 
-CANNON_NAMES = [
-    "0. 普通貓咪砲 (砲身)",
-    "1. 緩速砲 (Slow Beam)",
-    "2. 鐵壁砲 (Iron Wall)",
-    "3. 雷電砲 (Thunderbolt)",
-    "4. 水波砲 (Waterblast)",
-    "5. 天使砲 (Holy Blast)",
-    "6. 破壞砲 (Breakerblast)",
-    "7. 詛咒砲 (Curseblast)",
-]
+CANNON_NAMES_BY_LANG = {
+    "zh-TW": [
+        "0. 普通貓咪砲 (砲身)",
+        "1. 緩速砲 (Slow Beam)",
+        "2. 鐵壁砲 (Iron Wall)",
+        "3. 雷電砲 (Thunderbolt)",
+        "4. 水波砲 (Waterblast)",
+        "5. 天使砲 (Holy Blast)",
+        "6. 破壞砲 (Breakerblast)",
+        "7. 詛咒砲 (Curseblast)",
+    ],
+    "en": [
+        "0. Cat Cannon (Base)",
+        "1. Slow Beam",
+        "2. Iron Wall",
+        "3. Thunderbolt",
+        "4. Waterblast",
+        "5. Holy Blast",
+        "6. Breakerblast",
+        "7. Curseblast",
+    ],
+}
 
 
 class FacilitiesTab(ctk.CTkScrollableFrame):
@@ -24,36 +37,36 @@ class FacilitiesTab(ctk.CTkScrollableFrame):
         # ================= 區塊 1：加碼多多探險隊 (Gamatoto) =================
         g_box = ctk.CTkFrame(self)
         g_box.pack(fill="x", padx=12, pady=10)
-        ctk.CTkLabel(g_box, text="加碼多多探險隊 (Gamatoto)", font=ctk.CTkFont(size=15, weight="bold")).pack(
+        ctk.CTkLabel(g_box, text=t("fac_gam_title"), font=ctk.CTkFont(size=15, weight="bold")).pack(
             anchor="w", padx=14, pady=(12, 8)
         )
 
         xp_row = ctk.CTkFrame(g_box, fg_color="transparent")
         xp_row.pack(fill="x", padx=14, pady=4)
-        ctk.CTkLabel(xp_row, text="探險隊累積 XP:").pack(side="left")
+        ctk.CTkLabel(xp_row, text=t("fac_gam_xp")).pack(side="left")
         self.g_xp_entry = ctk.CTkEntry(xp_row, width=160)
         self.g_xp_entry.insert(0, "99999999")
         self.g_xp_entry.pack(side="left", padx=10)
         ctk.CTkButton(
             xp_row,
-            text="填入滿級 XP",
-            width=110,
+            text=t("fac_gam_max_xp_btn"),
+            width=115,
             command=lambda: (self.g_xp_entry.delete(0, "end"), self.g_xp_entry.insert(0, "99999999")),
         ).pack(side="left")
 
         self.g_finish_var = ctk.BooleanVar(value=True)
-        ctk.CTkCheckBox(g_box, text="立即完成目前探險 (剩餘時間歸零)", variable=self.g_finish_var).pack(
+        ctk.CTkCheckBox(g_box, text=t("fac_gam_finish_chk"), variable=self.g_finish_var).pack(
             anchor="w", padx=14, pady=4
         )
 
         self.g_helpers_var = ctk.BooleanVar(value=False)
-        ctk.CTkCheckBox(g_box, text="將 10 名現役隊員全部替換為傳說助手", variable=self.g_helpers_var).pack(
+        ctk.CTkCheckBox(g_box, text=t("fac_gam_helpers_chk"), variable=self.g_helpers_var).pack(
             anchor="w", padx=14, pady=4
         )
 
         ctk.CTkButton(
             g_box,
-            text="套用加碼多多修改",
+            text=t("fac_gam_save_btn"),
             height=36,
             fg_color="#16A34A",
             hover_color="#15803D",
@@ -63,32 +76,38 @@ class FacilitiesTab(ctk.CTkScrollableFrame):
         # ================= 區塊 2：貓咪砲開發與工程師 (Ototo) =================
         o_box = ctk.CTkFrame(self)
         o_box.pack(fill="x", padx=12, pady=10)
-        ctk.CTkLabel(o_box, text="貓咪砲開發與工程師 (Ototo)", font=ctk.CTkFont(size=15, weight="bold")).pack(
+        ctk.CTkLabel(o_box, text=t("fac_oto_title"), font=ctk.CTkFont(size=15, weight="bold")).pack(
             anchor="w", padx=14, pady=(12, 8)
         )
 
         eng_row = ctk.CTkFrame(o_box, fg_color="transparent")
         eng_row.pack(fill="x", padx=14, pady=4)
-        ctk.CTkLabel(eng_row, text="工程師人數 (1~5):").pack(side="left")
+        ctk.CTkLabel(eng_row, text=t("fac_oto_eng_label")).pack(side="left")
         self.eng_entry = ctk.CTkEntry(eng_row, width=80)
         self.eng_entry.insert(0, "5")
         self.eng_entry.pack(side="left", padx=8)
 
         ctk.CTkButton(
             eng_row,
-            text="全部貓咪砲一鍵設為 Lv.30",
-            width=180,
+            text=t("fac_oto_max_all_btn"),
+            width=190,
             command=lambda: self._fill_all_cannons(30),
         ).pack(side="right")
 
         grid = ctk.CTkFrame(o_box, fg_color="transparent")
         grid.pack(fill="x", padx=14, pady=6)
 
-        headers = ["貓咪砲種類", "砲身 Lv", "砲台 Lv", "裝飾 Lv"]
+        headers = [
+            t("fac_col_type"),
+            t("fac_col_base"),
+            t("fac_col_style"),
+            t("fac_col_deco"),
+        ]
         for c_i, h in enumerate(headers):
             ctk.CTkLabel(grid, text=h, font=ctk.CTkFont(weight="bold")).grid(row=0, column=c_i, padx=6, pady=4, sticky="w")
 
-        for r_i, name in enumerate(CANNON_NAMES):
+        cannon_names = CANNON_NAMES_BY_LANG.get(get_lang(), CANNON_NAMES_BY_LANG["zh-TW"])
+        for r_i, name in enumerate(cannon_names):
             ctk.CTkLabel(grid, text=name).grid(row=r_i + 1, column=0, padx=6, pady=4, sticky="w")
             row_entries: list[ctk.CTkEntry] = []
             part_count = 1 if r_i == 0 else 3
@@ -101,7 +120,7 @@ class FacilitiesTab(ctk.CTkScrollableFrame):
 
         ctk.CTkButton(
             o_box,
-            text="套用貓咪砲與工程師修改",
+            text=t("fac_oto_save_btn"),
             height=36,
             fg_color="#16A34A",
             hover_color="#15803D",
@@ -111,18 +130,20 @@ class FacilitiesTab(ctk.CTkScrollableFrame):
         # ================= 區塊 3：帳號與時間異常修復 =================
         fix_box = ctk.CTkFrame(self)
         fix_box.pack(fill="x", padx=12, pady=10)
-        ctk.CTkLabel(fix_box, text="帳號時間懲罰修復 (HGT00)", font=ctk.CTkFont(size=15, weight="bold")).pack(
+        ctk.CTkLabel(fix_box, text=t("fac_fix_title"), font=ctk.CTkFont(size=15, weight="bold")).pack(
             anchor="w", padx=14, pady=(12, 4)
         )
         ctk.CTkLabel(
             fix_box,
-            text="若曾調整系統時間導致統率力不恢復或活動無法顯示，可點擊下方按鈕重置時間檢查紀錄。",
+            text=t("fac_fix_desc"),
             text_color="gray",
+            wraplength=680,
+            justify="left",
         ).pack(anchor="w", padx=14, pady=(0, 8))
 
         ctk.CTkButton(
             fix_box,
-            text="一鍵修復時間異常懲罰 (HGT00)",
+            text=t("fac_fix_btn"),
             height=36,
             fg_color="#D97706",
             hover_color="#B45309",
@@ -159,22 +180,22 @@ class FacilitiesTab(ctk.CTkScrollableFrame):
                 finish_now=self.g_finish_var.get(),
                 fill_legend_helpers=self.g_helpers_var.get(),
             )
-            messagebox.showinfo("完成", "已更新加碼多多探險隊設定！")
+            messagebox.showinfo(t("dlg_done"), t("fac_gam_ok"))
         except Exception as e:
-            messagebox.showerror("套用失敗", str(e))
+            messagebox.showerror(t("dlg_apply_fail"), str(e))
 
     def _save_ototo(self):
         try:
             eng = int(self.eng_entry.get().strip())
             levels = [[int(e.get().strip() or 1) for e in row] for row in self.cannon_entries]
             self.app.manager.update_ototo_cannons(eng, levels)
-            messagebox.showinfo("完成", "已更新貓咪砲與工程師設定！")
+            messagebox.showinfo(t("dlg_done"), t("fac_oto_ok"))
         except Exception as e:
-            messagebox.showerror("套用失敗", str(e))
+            messagebox.showerror(t("dlg_apply_fail"), str(e))
 
     def _fix_time(self):
         try:
             self.app.manager.fix_time_errors()
-            messagebox.showinfo("修復完成", "已清除時間變更異常紀錄！")
+            messagebox.showinfo(t("fac_fix_ok_title"), t("fac_fix_ok_msg"))
         except Exception as e:
-            messagebox.showerror("修復失敗", str(e))
+            messagebox.showerror(t("fac_fix_fail_title"), str(e))
